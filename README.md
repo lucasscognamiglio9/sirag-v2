@@ -2,6 +2,10 @@
 
 Demo técnica de pre-venta (Fase 1 y Fase 2) de **S.I.R.A.G. v2**: estación autónoma *Walk-over Weighing* con identificación bovina ISO 11784/5 (134,2 kHz), 4 celdas de carga de 1.000 kg @ 20 Hz, auditoría visual cenital real con **YOLO11n ONNX** y arquitectura **100% offline-ready** desplegable en Vercel.
 
+[Ver el video del demo](sirag-cattle-weighing-ai-video.mp4)
+
+AI video made with Neon and Nano Banana 3
+
 ## Arquitectura
 
 - **Fase 1 — El Cerebro (`src/core/` + `convex/schema.ts`, TypeScript puro sin UI):**
