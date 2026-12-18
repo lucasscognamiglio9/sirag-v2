@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "author": "S.I.R.A.G. v2 Hardware Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp32",
+      "top": 40,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hx711",
+      "id": "hx711",
+      "top": 70,
+      "left": -120,
+      "attrs": { "type": "50kg" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "bat_sim",
+      "top": -90,
+      "left": 240,
+      "attrs": { "label": "BAT 12V DIV (0-3.1V)" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "solenoid_drv",
+      "top": 240,
+      "left": 480,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ok",
+      "top": 60,
+      "left": 500,
+      "attrs": { "color": "green", "label": "PESADA OK" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_ok",
+      "top": 120,
+      "left": 460,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_lock",
+      "top": 150,
+      "left": 500,
+      "attrs": { "color": "red", "label": "TRABA 12V" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_lock",
+      "top": 205,
+      "left": 460,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "ir_entry",
+      "top": 270,
+      "left": -60,
+      "attrs": { "color": "blue", "label": "IR ENTRADA" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "ir_exit",
+      "top": 270,
+      "left": 60,
+      "attrs": { "color": "yellow", "label": "IR SALIDA" }
+    }
+  ],
+  "connections": [
+    [ "hx711:VCC", "esp32:3V3.1", "red", [ "v0" ] ],
+    [ "hx711:GND", "esp32:GND.1", "black", [ "v0" ] ],
+    [ "hx711:DT", "esp32:5", "green", [ "h40" ] ],
+    [ "hx711:SCK", "esp32:6", "blue", [ "h30" ] ],
+    [ "bat_sim:VCC", "esp32:3V3.1", "red", [ "v0" ] ],
+    [ "bat_sim:GND", "esp32:GND.1", "black", [ "v0" ] ],
+    [ "bat_sim:SIG", "esp32:4", "gold", [ "v30" ] ],
+    [ "esp32:7", "solenoid_drv:IN", "purple", [ "h40" ] ],
+    [ "solenoid_drv:VCC", "esp32:5V", "red", [ "v0" ] ],
+    [ "solenoid_drv:GND", "esp32:GND.2", "black", [ "v0" ] ],
+    [ "esp32:2", "r_led_ok:1", "green", [ "h20" ] ],
+    [ "r_led_ok:2", "led_ok:A", "green", [ "h10" ] ],
+    [ "led_ok:C", "esp32:GND.2", "black", [ "v0" ] ],
+    [ "esp32:3", "r_led_lock:1", "red", [ "h20" ] ],
+    [ "r_led_lock:2", "led_lock:A", "red", [ "h10" ] ],
+    [ "led_lock:C", "esp32:GND.2", "black", [ "v0" ] ],
+    [ "ir_entry:1.l", "esp32:9", "cyan", [ "v-40" ] ],
+    [ "ir_entry:2.r", "esp32:GND.1", "black", [ "v0" ] ],
+    [ "ir_exit:1.l", "esp32:10", "orange", [ "v-40" ] ],
+    [ "ir_exit:2.r", "esp32:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
